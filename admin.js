@@ -38,7 +38,7 @@ document.getElementById("login").addEventListener("submit", async (e) => {
   }
 });
 async function load() {
-  alert("Load function started");
+  
 
   try {
   const r = await fetch(API + "/api/students", {
@@ -48,8 +48,6 @@ async function load() {
   });
 
   const j = await r.json();
-
-  alert("Server response: " + r.status);
 
   if (!r.ok) {
     document.getElementById("msg").textContent =
