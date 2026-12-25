@@ -159,8 +159,16 @@ function safe(v) {
     "'": "&#39;"
   }[c]));
 }
+document.getElementById("load").addEventListener("click", async () => {
+  const msg = document.getElementById("msg");
+  msg.textContent = "Loading students...";
 
-document.getElementById("load").addEventListener("click", load);
+  try {
+    await load();
+  } catch (error) {
+    msg.textContent = "Error: " + error.message;
+  }
+});
 async function resetStudentPassword(id) {
   const password = prompt(
     "Enter a new password for this student (minimum 8 characters):"
