@@ -40,9 +40,33 @@ document.getElementById("login").addEventListener("submit", async (e) => {
 async function load() {
   alert("Load function started");
 
+  try {
   const r = await fetch(API + "/api/students", {
-    headers: { Authorization: "Bearer " + token }
+    headers: {
+      Authorization: "Bearer " + token
+    }
   });
+
+  const j = await r.json();
+
+  alert("Server response: " + r.status);
+
+  if (!r.ok) {
+    document.getElementById("msg").textContent =
+      j.message || "Could not load students";
+    return;
+  }
+
+  students = j;
+  document.getElementById("count").textContent =
+    "Total students: " + students.length;
+
+  render();
+
+} catch (error) {
+  document.getElementById("msg").textContent =
+    "Network error: " + error.message;
+}
 
   const j = await r.json();
 
