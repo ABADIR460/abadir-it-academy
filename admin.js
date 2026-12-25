@@ -37,10 +37,6 @@ document.getElementById("login").addEventListener("submit", async (e) => {
     msg.textContent = "Error: " + error.message;
   }
 });
-
-
-// Restore admin session
-token = localStorage.getItem("adminToken") || "";
 async function load() {
   const r = await fetch(API + "/api/students", {
     headers: { Authorization: "Bearer " + token }
