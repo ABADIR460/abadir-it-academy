@@ -38,6 +38,8 @@ document.getElementById("login").addEventListener("submit", async (e) => {
   }
 });
 async function load() {
+  alert("Load function started");
+
   const r = await fetch(API + "/api/students", {
     headers: { Authorization: "Bearer " + token }
   });
