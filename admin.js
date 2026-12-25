@@ -23,16 +23,19 @@ document.getElementById("login").addEventListener("submit", async (e) => {
 
     token = j.token;
 localStorage.setItem("adminToken", j.token);
-    document.getElementById("login").hidden = true;
-    document.getElementById("panel").hidden = false;
+
+document.getElementById("login").hidden = true;
+document.getElementById("panel").hidden = false;
+
 msg.textContent = "Login successful!";
 
-    await load();
+await load();
 await loadMaterials();
 await loadExams();
     }
 
-  } catch (error) {
+  }
+catch (error) {
     msg.textContent = "Error: " + error.message;
   }
 });
