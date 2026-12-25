@@ -27,8 +27,9 @@ localStorage.setItem("adminToken", j.token);
     document.getElementById("panel").hidden = false;
 msg.textContent = "Login successful!";
 
-    if (typeof loadStudents === "function") {
-      loadStudents();
+    await load();
+await loadMaterials();
+await loadExams();
     }
 
   } catch (error) {
