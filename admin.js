@@ -36,9 +36,8 @@ msg.textContent = "Login successful!";
   }
 });
 
-// Admin session starts only after login
-localStorage.removeItem("adminToken");
-token = "";
+// Restore admin session
+token = localStorage.getItem("adminToken") || "";
 async function load() {
   const r = await fetch(API + "/api/students", {
     headers: { Authorization: "Bearer " + token }
