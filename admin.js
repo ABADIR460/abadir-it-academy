@@ -1,6 +1,5 @@
-
 const API = "https://abadir-it-academy-backend.onrender.com";
-let token = "";
+let token = localStorage.getItem("adminToken") || "";
 let students = [];
 
 document.getElementById("login").addEventListener("submit", async (e) => {
@@ -19,26 +18,26 @@ document.getElementById("login").addEventListener("submit", async (e) => {
     });
 
     const j = await r.json();
+
     if (!r.ok) throw Error(j.message || "Login failed");
 
     token = j.token;
-localStorage.setItem("adminToken", j.token);
+    localStorage.setItem("adminToken", j.token);
 
-document.getElementById("login").hidden = true;
-document.getElementById("panel").hidden = false;
+    document.getElementById("login").hidden = true;
+    document.getElementById("panel").hidden = false;
 
-msg.textContent = "Login successful!";
+    msg.textContent = "Login successful!";
 
-await load();
-await loadMaterials();
-await loadExams();
-    }
+    await load();
+    await loadMaterials();
+    await loadExams();
 
-  }
-catch (error) {
+  } catch (error) {
     msg.textContent = "Error: " + error.message;
   }
 });
+
 
 // Restore admin session
 token = localStorage.getItem("adminToken") || "";
